@@ -6,6 +6,14 @@ Tarihler YYYY-MM-DD.
 
 ---
 
+## [1.3.2] - 2026-11-28
+
+### English
+- **Fixed:** the welcome tour showed the stray word "null" on steps that have no badge.
+
+### Türkçe
+- **Düzeltildi:** karşılama turunda, rozeti olmayan adımlarda fazladan "null" yazısı görünüyordu.
+
 ## [1.3.0] - 2026-11-18
 
 ### English

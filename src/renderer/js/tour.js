@@ -75,7 +75,8 @@ function render() {
   const last = state.i === all.length - 1;
   const { pop } = state;
   pop.dataset.step = s.id;
-  pop.replaceChildren(
+  // replaceChildren null'ı "null" yazısı olarak ekler: boş öğeleri ayıkla
+  pop.replaceChildren(...[
     el('div', { class: 'tour-head' },
       el('span', { class: 'tour-ic', html: icon(s.icon) }),
       el('b', { class: 'tour-title', text: s.title }),
@@ -88,7 +89,7 @@ function render() {
       state.i > 0 ? el('button', { class: 'btn small', 'data-act': 'back', text: t('tour.back'), onclick: back }) : null,
       el('button', { class: 'btn small primary', 'data-act': 'next', text: last ? t('tour.done') : t('tour.next'), onclick: next })),
     el('div', { class: 'tour-dots' }, all.map((x, k) => el('span', { class: k === state.i ? 'on' : '' }))),
-  );
+  ].filter(Boolean));
   place();
   pop.querySelector('[data-act="next"]').focus({ preventScroll: true });
 }

@@ -156,9 +156,13 @@ const readSettings = (ud) => { try { return JSON.parse(fs.readFileSync(path.join
     assert(box.width < 400 && box.height < 400, 'balon çok büyük');
     eq(await win.$('.modal-backdrop'), null, 'arka plan kaplanmamalı');
     const expect = ['open', 'ribbon', 'edittext', 'compress', 'settings'];
+    // Balonun doğrudan çocukları yalnız öğe olmalı (DOM'a verilen null, "null" yazısına dönüşür)
+    const strayText = () => win.$eval('.tour-pop', (p) => [...p.childNodes].filter((n) => n.nodeType !== 1).map((n) => n.textContent).join('|'));
+    eq(await strayText(), '', `${expect[0]} adımında fazladan yazı:`);
     for (let i = 1; i < 5; i++) {
       await win.click('.tour-pop [data-act="next"]');
       eq(await win.getAttribute('.tour-pop', 'data-step'), expect[i]);
+      eq(await strayText(), '', `${expect[i]} adımında fazladan yazı:`);
     }
     // PDF küçült adımı küçült düğmesini çerçeveler
     await win.click('.tour-pop [data-act="back"]');
